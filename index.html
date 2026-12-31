@@ -1,0 +1,466 @@
+Here's the full source of the page — it's a single index.html with all CSS inline and no JavaScript (the only script-like bits are the Google Maps iframe and tel: links). Copy everything in the block below into a file named index.html.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berjaya Hotel Colombo — Beachfront Stay in Mount Lavinia</title>
+<meta name="description" content="Berjaya Hotel Colombo — a relaxed 3-star beachfront hotel on Mount Lavinia Beach, Sri Lanka. Rooms, dining, pool, and direct reservations. Call +94 11 273 9610.">
+<style>
+  :root{
+    --ink:#0d2b33;
+    --ink-soft:#3c5a62;
+    --teal:#0f5c66;
+    --teal-deep:#0a3f47;
+    --sand:#f6f1e7;
+    --sand-deep:#e9dfcc;
+    --coral:#d9694a;
+    --coral-dark:#b9502f;
+    --white:#ffffff;
+    --line:rgba(13,43,51,.12);
+    --radius:14px;
+    --shadow:0 18px 40px -22px rgba(10,63,71,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--sand);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,92vw);margin:0 auto}
+  .eyebrow{
+    font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+    font-weight:700;color:var(--coral-dark);
+  }
+  h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+  h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700}
+  .section{padding:clamp(56px,8vw,96px) 0}
+  .section-head{max-width:640px;margin-bottom:36px}
+  .section-head p{color:var(--ink-soft);margin-top:12px}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,241,231,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+  .brand-mark{
+    width:34px;height:34px;border-radius:9px;background:var(--teal);
+    display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;
+  }
+  .brand small{display:block;font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .nav{display:flex;gap:22px;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
+  .nav a:hover{color:var(--teal)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:13px 22px;border-radius:999px;font-weight:700;font-size:.95rem;
+    transition:transform .15s ease, background .15s ease, box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-call{background:var(--coral);color:#fff;box-shadow:0 10px 22px -12px rgba(185,80,47,.9)}
+  .btn-call:hover{background:var(--coral-dark)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.65);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.14)}
+  .btn-outline{border:1.5px solid var(--teal);color:var(--teal)}
+  .btn-outline:hover{background:var(--teal);color:#fff}
+  .topbar .btn{padding:10px 18px;font-size:.88rem}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    min-height:min(88vh,760px);display:flex;align-items:flex-end;
+  }
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,63,71,.35) 0%,rgba(10,63,71,.55) 45%,rgba(8,38,44,.92) 100%);
+  }
+  .hero-content{position:relative;z-index:2;padding:clamp(48px,9vw,96px) 0 clamp(40px,6vw,64px)}
+  .hero .eyebrow{color:#f3c9a8}
+  .hero h1{
+    font-size:clamp(2.3rem,6.2vw,4.4rem);font-weight:800;margin:14px 0 16px;
+    max-width:14ch;text-shadow:0 2px 24px rgba(0,0,0,.25);
+  }
+  .hero p.lede{font-size:clamp(1.02rem,1.7vw,1.22rem);max-width:52ch;color:#e8f1f0}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;font-size:.9rem;color:#d6e6e4}
+  .hero-meta span{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--coral);display:inline-block}
+
+  /* ---------- Quick facts strip ---------- */
+  .facts{background:var(--teal-deep);color:#eaf3f2}
+  .facts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12)}
+  .fact{background:var(--teal-deep);padding:26px 22px}
+  .fact strong{display:block;font-size:1.35rem;color:#fff;letter-spacing:-.01em}
+  .fact span{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#9fc0c2}
+
+  /* ---------- Rooms / services ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{
+    background:var(--white);border-radius:var(--radius);overflow:hidden;
+    border:1px solid var(--line);box-shadow:var(--shadow);
+    display:flex;flex-direction:column;
+  }
+  .card img{height:200px;width:100%;object-fit:cover}
+  .card-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card-body h3{font-size:1.12rem}
+  .card-body p{font-size:.93rem;color:var(--ink-soft)}
+  .tag{
+    align-self:flex-start;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+    font-weight:700;color:var(--teal);background:rgba(15,92,102,.09);
+    padding:5px 10px;border-radius:999px;
+  }
+
+  /* ---------- Dining ---------- */
+  .dining{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .dining-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .dining-item{
+    display:flex;gap:16px;padding:20px;border-radius:var(--radius);
+    background:var(--sand);border:1px solid var(--line);
+  }
+  .dining-item .num{
+    flex:0 0 40px;height:40px;border-radius:10px;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:.9rem;
+  }
+  .dining-item h3{font-size:1.02rem;margin-bottom:4px}
+  .dining-item p{font-size:.9rem;color:var(--ink-soft)}
+  .dining-item .kind{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--coral-dark);font-weight:700}
+
+  /* ---------- Hours + address ---------- */
+  .split{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:start}
+  .panel{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;box-shadow:var(--shadow);
+  }
+  .panel h3{font-size:1.15rem;margin-bottom:16px}
+  .hours-list{list-style:none;display:flex;flex-direction:column;gap:0}
+  .hours-list li{
+    display:flex;justify-content:space-between;gap:16px;padding:12px 0;
+    border-bottom:1px dashed var(--line);font-size:.95rem;
+  }
+  .hours-list li:last-child{border-bottom:none}
+  .hours-list .day{color:var(--ink-soft)}
+  .hours-list .time{font-weight:700}
+  .open-badge{
+    display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;
+    color:#1c6b4a;background:rgba(28,107,74,.1);padding:6px 12px;border-radius:999px;margin-bottom:14px;
+  }
+  .open-badge i{width:8px;height:8px;border-radius:50%;background:#2e9d6c;display:inline-block}
+  .note{font-size:.82rem;color:var(--ink-soft);margin-top:14px}
+  .addr{font-size:1.02rem;font-weight:600;line-height:1.5}
+  .addr span{display:block;font-weight:400;color:var(--ink-soft);font-size:.92rem;margin-top:4px}
+  .contact-lines{display:flex;flex-direction:column;gap:10px;margin-top:18px;font-size:.95rem}
+  .contact-lines a{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--teal)}
+  .contact-lines a:hover{text-decoration:underline}
+  .map-frame{
+    margin-top:20px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+    height:300px;background:var(--sand-deep);
+  }
+  .map-frame iframe{width:100%;height:100%;border:0;display:block}
+
+  /* ---------- Reviews ---------- */
+  .reviews{background:var(--teal-deep);color:#eaf3f2}
+  .reviews .eyebrow{color:#f3c9a8}
+  .reviews .section-head p{color:#b9d2d3}
+  .rating-row{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:30px}
+  .rating-card{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+    border-radius:var(--radius);padding:20px 24px;min-width:190px;
+  }
+  .rating-card .score{font-size:2rem;font-weight:800;color:#fff;line-height:1}
+  .rating-card .score small{font-size:.9rem;font-weight:600;color:#9fc0c2}
+  .rating-card .src{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#9fc0c2;margin-top:6px}
+  .stars{color:#f0b45a;letter-spacing:2px;font-size:.95rem;margin-top:6px}
+  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .review{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:14px;
+  }
+  .review p{font-size:.95rem;color:#e2eeee}
+  .review .who{font-size:.82rem;color:#9fc0c2;margin-top:auto}
+  .review .quote-mark{font-size:2rem;line-height:1;color:var(--coral);font-family:Georgia,serif}
+
+  /* ---------- CTA band ---------- */
+  .cta{
+    background:var(--coral);color:#fff;text-align:center;
+    padding:clamp(48px,7vw,80px) 0;
+  }
+  .cta h2{color:#fff;margin-bottom:12px}
+  .cta p{max-width:52ch;margin:0 auto 26px;color:#fff3ec}
+  .cta .btn{background:#fff;color:var(--coral-dark);font-size:1.05rem;padding:16px 30px}
+  .cta .btn:hover{background:var(--sand)}
+  .cta .phone-big{display:block;font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:.01em;margin-top:18px}
+
+  /* ---------- Footer ---------- */
+  footer{background:#08262c;color:#9fc0c2;padding:36px 0;font-size:.86rem}
+  .footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+  footer a{color:#d6e6e4}
+  footer a:hover{text-decoration:underline}
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:900px){
+    .nav{display:none}
+    .facts-grid{grid-template-columns:repeat(2,1fr)}
+    .cards{grid-template-columns:1fr 1fr}
+    .split{grid-template-columns:1fr}
+    .review-grid{grid-template-columns:1fr}
+    .dining-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    .cards{grid-template-columns:1fr}
+    .facts-grid{grid-template-columns:1fr 1fr}
+    .hero{min-height:auto;padding-top:20px}
+    .hero h1{max-width:100%}
+    .topbar .brand small{display:none}
+    .topbar .btn{padding:9px 14px;font-size:.82rem}
+    .panel{padding:22px}
+    .rating-card{flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">B</span>
+      <span>Berjaya Hotel Colombo<small>Mount Lavinia · Sri Lanka</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#rooms">Rooms</a>
+      <a href="#dining">Dining</a>
+      <a href="#visit">Hours &amp; Location</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <a class="btn btn-call" href="tel:+94112739610">Call now</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img class="hero-bg" src="images/hero.jpg" alt="Berjaya Hotel Colombo facade by the beach">
+  <div class="wrap hero-content">
+    <p class="eyebrow">Beachfront hotel · Mount Lavinia</p>
+    <h1>Berjaya Hotel Colombo</h1>
+    <p class="lede">A relaxed 3-star retreat right opposite Mount Lavinia Beach — sea views, an outdoor pool, and warm Sri Lankan hospitality.</p>
+    <div class="hero-actions">
+      <a class="btn btn-call" href="tel:+94112739610">Call now · +94 11 273 9610</a>
+      <a class="btn btn-ghost" href="#rooms">Explore rooms</a>
+    </div>
+    <div class="hero-meta">
+      <span><i class="dot"></i> Opposite Mount Lavinia Beach</span>
+      <span><i class="dot"></i> Outdoor pool &amp; 2 bars</span>
+      <span><i class="dot"></i> Free Wi-Fi &amp; parking</span>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="Hotel at a glance">
+  <div class="wrap">
+    <div class="facts-grid">
+      <div class="fact"><strong>3-star</strong><span>Beachfront hotel</span></div>
+      <div class="fact"><strong>4.2 / 5</strong><span>Google rating · 6,072 reviews</span></div>
+      <div class="fact"><strong>2:00 PM</strong><span>Check-in · 12:00 PM check-out</span></div>
+      <div class="fact"><strong>24 hrs</strong><span>Reception open</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rooms">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Rooms &amp; services</p>
+      <h2>Comfortable rooms, easy beach days</h2>
+      <p>Four room types, all air-conditioned, with free Wi-Fi, free breakfast and free parking. The hotel also offers an outdoor pool, beach access, room service, laundry service, an airport shuttle and is pet-friendly.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <img src="images/room.jpg" alt="Deluxe King room at Berjaya Hotel Colombo">
+        <div class="card-body">
+          <span class="tag">Deluxe</span>
+          <h3>Deluxe King</h3>
+          <p>Ample space to unwind and truly make yourself at home, with a comfortable king bed and room to relax.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="images/pool.jpg" alt="Outdoor pool at Berjaya Hotel Colombo">
+        <div class="card-body">
+          <span class="tag">Standard</span>
+          <h3>Standard King &amp; Twin</h3>
+          <p>Cosy, thoughtfully designed rooms for a peaceful night's sleep — choose a king bed or two separate beds.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="images/exterior.jpg" alt="Berjaya Hotel Colombo exterior and grounds">
+        <div class="card-body">
+          <span class="tag">Deluxe</span>
+          <h3>Deluxe Twin</h3>
+          <p>Two separate beds with extra space — an excellent choice for friends or colleagues sharing a room.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section dining" id="dining">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Dining</p>
+      <h2>Five places to eat and drink</h2>
+      <p>From authentic Sri Lankan and Malaysian dishes to international favourites and sunset cocktails by the pool garden.</p>
+    </div>
+    <div class="dining-grid">
+      <div class="dining-item">
+        <span class="num">01</span>
+        <div>
+          <span class="kind">Sri Lankan &amp; international</span>
+          <h3>The Peacock</h3>
+          <p>Sri Lankan cuisine and international specialties in a relaxed setting.</p>
+        </div>
+      </div>
+      <div class="dining-item">
+        <span class="num">02</span>
+        <div>
+          <span class="kind">Malaysian</span>
+          <h3>Wadiya by Rasa Malaysia</h3>
+          <p>Authentic Malaysian cuisine that will tantalise your taste buds.</p>
+        </div>
+      </div>
+      <div class="dining-item">
+        <span class="num">03</span>
+        <div>
+          <span class="kind">All-day dining</span>
+          <h3>Riviera</h3>
+          <p>À la carte menu and themed buffets throughout the day.</p>
+        </div>
+      </div>
+      <div class="dining-item">
+        <span class="num">04</span>
+        <div>
+          <span class="kind">Bar</span>
+          <h3>Lounge Bar</h3>
+          <p>Alcoholic and non-alcoholic drinks with a view over the pool garden.</p>
+        </div>
+      </div>
+      <div class="dining-item">
+        <span class="num">05</span>
+        <div>
+          <span class="kind">Bar</span>
+          <h3>Garden Bar</h3>
+          <p>Cool off with a wide selection of beverages, day or under the stars.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Hours &amp; location</p>
+      <h2>Find us on College Avenue</h2>
+      <p>Right opposite Mount Lavinia Beach on the Laccadive Sea, about 4 km from Dehiwala Zoological Garden.</p>
+    </div>
+    <div class="split">
+      <div class="panel">
+        <span class="open-badge"><i></i> Reception open 24 hours</span>
+        <h3>Opening hours</h3>
+        <ul class="hours-list">
+          <li><span class="day">Monday – Sunday</span><span class="time">Open 24 hours</span></li>
+          <li><span class="day">Check-in</span><span class="time">From 2:00 PM</span></li>
+          <li><span class="day">Check-out</span><span class="time">Until 12:00 PM</span></li>
+        </ul>
+        <p class="note">Restaurant and bar hours may vary — please call the front desk to confirm dining times during your stay.</p>
+      </div>
+      <div class="panel">
+        <h3>Address &amp; contact</h3>
+        <p class="addr">36 College Avenue, Mount Lavinia<span>Dehiwala-Mount Lavinia, Sri Lanka</span></p>
+        <div class="contact-lines">
+          <a href="tel:+94112739610">📞 +94 11 273 9610</a>
+          <a href="https://wa.me/94777420519" target="_blank" rel="noopener">💬 WhatsApp +94 77 742 0519</a>
+          <a href="https://www.berjayahotel.com/colombo" target="_blank" rel="noopener">🌐 berjayahotel.com/colombo</a>
+        </div>
+        <div class="map-frame">
+          <iframe title="Map showing Berjaya Hotel Colombo, 36 College Avenue, Mount Lavinia" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Berjaya%20Hotel%20Colombo%2C%2036%20College%20Avenue%2C%20Mount%20Lavinia%2C%20Sri%20Lanka&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Guest reviews</p>
+      <h2>What guests are saying</h2>
+      <p>Ratings collected from Google, Tripadvisor and Trip.com.</p>
+    </div>
+    <div class="rating-row">
+      <div class="rating-card">
+        <div class="score">4.2<small> / 5</small></div>
+        <div class="stars" aria-label="4.2 out of 5 stars">★★★★☆</div>
+        <div class="src">Google · 6,072 reviews</div>
+      </div>
+      <div class="rating-card">
+        <div class="score">3.6<small> / 5</small></div>
+        <div class="stars" aria-label="3.6 out of 5 stars">★★★☆☆</div>
+        <div class="src">Tripadvisor · 812 reviews</div>
+      </div>
+      <div class="rating-card">
+        <div class="score">3.4<small> / 5</small></div>
+        <div class="stars" aria-label="3.4 out of 5 stars">★★★☆☆</div>
+        <div class="src">Trip.com · 554 reviews</div>
+      </div>
+    </div>
+    <div class="review-grid">
+      <article class="review">
+        <span class="quote-mark">“</span>
+        <p>Fantastic hotel! Clean, modern, roomy room, my view was over the beautiful pool and ocean, shower had handheld addition, lots of storage space.</p>
+        <span class="who">V3356QAjj · Tripadvisor</span>
+      </article>
+      <article class="review">
+        <span class="quote-mark">“</span>
+        <p>Some staff are helpful and considerate. Owners need to invest in order to maintain the regular clients.</p>
+        <span class="who">Trip.com Member · Trip.com</span>
+      </article>
+      <article class="review">
+        <span class="quote-mark">“</span>
+        <p>Relaxed hotel opposite the beach offering 2 restaurants &amp; 2 bars, plus an outdoor pool.</p>
+        <span class="who">Google Hotels description</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Ready for a beachfront stay?</h2>
+    <p>Call the front desk for room availability, rates and dining reservations.</p>
+    <a class="btn" href="tel:+94112739610">Call now</a>
+    <a class="phone-big" href="tel:+94112739610">+94 11 273 9610</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Berjaya Hotel Colombo · 36 College Avenue, Mount Lavinia, Sri Lanka</span>
+    <span><a href="tel:+94112739610">+94 11 273 9610</a> · <a href="https://www.berjayahotel.com/colombo" target="_blank" rel="noopener">Official website</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
+One thing to know: the page references four images in an images/ folder next to index.html — hero.jpg, room.jpg, pool.jpg, exterior.jpg. Without them the hero and room cards will show broken images. You can either download them from the live page (right-click → Save image, or grab them from https://static.teamily.ai/sites/a6dc2f0c-e2f1-4885-ba90-fcebc220bb10/webpages/berjaya-hotel-colombo/images/hero.jpg and the other three names), or swap the src values for your own photos.
+There's no JavaScript in the page — the only interactive parts are the anchor links, the tel: call buttons, and the embedded Google Maps iframe.
